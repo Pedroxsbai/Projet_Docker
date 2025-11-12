@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fleetman-position-tracker
+  namespace: {{ .Values.namespace }}
+spec:
+  selector:
+    app: fleetman-position-tracker
+  ports:
+    - port: {{ .Values.tracker.servicePort }}
+      targetPort: {{ .Values.tracker.servicePort }}
+  type: ClusterIP

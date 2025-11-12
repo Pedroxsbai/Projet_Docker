@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fleetman-queue
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fleetman-queue
+  template:
+    metadata:
+      labels:
+        app: fleetman-queue
+    spec:
+      containers:
+        - name: queue
+          image: {{ .Values.images.queue }}
+          ports:
+            - containerPort: {{ .Values.queue.adminPort }}
+            - containerPort: {{ .Values.queue.brokerPort }}

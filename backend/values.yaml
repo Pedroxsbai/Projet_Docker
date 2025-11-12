@@ -1,0 +1,24 @@
+namespace: fleetman
+
+images:
+  mongodb: mongo:3.6.23
+  queue: supinfo4kube/queue:1.0.1
+  simulator: supinfo4kube/position-simulator:1.0.1
+  tracker: supinfo4kube/position-tracker:1.0.1
+  gateway: supinfo4kube/api-gateway:1.0.1
+
+springProfile: production-microservice
+
+mongodb:
+  pvcSize: 1Gi
+  servicePort: 27017
+
+queue:
+  adminPort: 8161
+  brokerPort: 61616
+
+tracker:
+  servicePort: 8080
+
+gateway:
+  servicePort: 8080
